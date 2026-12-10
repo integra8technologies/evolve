@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YatraGo App</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --text-dark: #111318;
+      --text-muted: #646A73;
+      --brand-purple: #6C5CE7;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      background-color: #ffffff;
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* FULL DISPLAY HERO CONTAINER */
+    .hero-wrapper {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh; /* Mobile browser bar safe */
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px 6% 0 6%;
+      overflow: hidden;
+      /* Soft Glassy Ambient Glow */
+      background: 
+        radial-gradient(circle at 12% 78%, rgba(196, 181, 253, 0.58) 0%, rgba(196, 181, 253, 0) 50%),
+        radial-gradient(circle at 88% 75%, rgba(141, 176, 190, 0.58) 0%, rgba(253, 213, 177, 0) 52%),
+        linear-gradient(180deg, #ffffff 0%, #FAF9FE 45%, #F7F5FC 100%);
+    }
+
+    /* NAVIGATION */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      z-index: 20;
+    }
+
+    .logo-slot {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--brand-purple);
+      font-weight: 700;
+      font-size: 20px;
+    }
+
+    .logo-slot img {
+      height: 36px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    /* Placeholder box until you add your <img> */
+    .logo-placeholder {
+      padding: 6px 14px;
+      border-radius: 10px;
+      background: rgba(108, 92, 231, 0.1);
+      border: 1px dashed rgba(108, 92, 231, 0.4);
+      font-size: 14px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .nav-links li {
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+
+    .nav-links li:hover,
+    .nav-links li.active {
+      color: var(--text-dark);
+      font-weight: 600;
+    }
+
+    .nav-links li.active::before {
+      content: "• ";
+    }
+
+    .nav-cta {
+      background: rgba(20, 21, 24, 0.9);
+      color: #ffffff;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      backdrop-filter: blur(8px);
+      transition: transform 0.2s ease;
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-1px);
+    }
+
+    /* HERO CENTER TEXT */
+    .hero-content {
+      text-align: center;
+      max-width: 740px;
+      margin: 32px auto 24px auto;
+      z-index: 15;
+    }
+
+    .pill-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--brand-purple);
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(108, 92, 231, 0.2);
+      box-shadow: 0 4px 15px rgba(108, 92, 231, 0.06);
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(32px, 5vw, 56px);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+    }
+
+    .subtitle {
+      font-size: clamp(14px, 1.8vw, 16px);
+      line-height: 1.6;
+      color: var(--text-muted);
+      max-width: 520px;
+      margin: 0 auto 28px auto;
+    }
+
+    /* ANIMATED WAVE DOWNLOAD APK BUTTON */
+    .btn-wave-apk {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 15px 32px;
+      border-radius: 999px;
+      background: #141518;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 14px 30px rgba(108, 92, 231, 0.25);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      z-index: 1;
+    }
+
+    .btn-wave-apk:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 36px rgba(108, 92, 231, 0.38);
+    }
+
+    /* Animated Liquid Waves inside the button */
+    .btn-wave-apk .wave {
+      position: absolute;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(90deg, rgba(108, 92, 231, 0.55), rgba(162, 155, 254, 0.45), rgba(253, 185, 135, 0.45));
+      border-radius: 42%;
+      top: 58%;
+      animation: liquidWave 5s linear infinite;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .btn-wave-apk .wave.wave-2 {
+      border-radius: 46%;
+      top: 64%;
+      opacity: 0.6;
+      animation: liquidWave 7.5s linear infinite reverse;
+    }
+
+    @keyframes liquidWave {
+      0% {
+        transform: rotate(0deg);
+      }
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    .apk-icon {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    /* MOCKUP & FLOATING GLASS CARDS AREA */
+    .showcase-area {
+      position: relative;
+      width: 100%;
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      flex: 1;
+      min-height: 280px;
+    }
+
+    /* Your Mockup Image Container */
+    .mockup-container {
+      width: 100%;
+      max-width: 720px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      z-index: 2;
+    }
+
+    .mockup-container img {
+      width: 100%;
+      height: auto;
+      max-height: 44vh;
+      object-fit: contain;
+      object-position: bottom;
+      display: block;
+    }
+
+    /* Temporary visual guide for your mockup image */
+    .mockup-placeholder {
+      width: 90%;
+      height: 300px;
+      background: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(14px);
+      border: 2px dashed rgba(108, 92, 231, 0.35);
+      border-bottom: none;
+      border-radius: 32px 32px 0 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 500;
+      text-align: center;
+      padding: 20px;
+    }
+
+    /* FLOATING FROSTED GLASS CARDS */
+    .glass-card {
+      position: absolute;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      border-radius: 18px;
+      padding: 14px 18px;
+      box-shadow: 
+        0 14px 34px rgba(17, 19, 24, 0.08),
+        inset 0 1px 1px rgba(255, 255, 255, 0.95);
+    }
+
+    .glass-left {
+      left: 2%;
+      bottom: 24%;
+      width: 170px;
+    }
+
+    .avatars {
+      display: flex;
+      margin-bottom: 8px;
+    }
+
+    .avatars span {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      margin-left: -6px;
+    }
+
+    .avatars span:first-child { margin-left: 0; background: #4437f1; }
+    .avatars span:nth-child(2) { background: #556df6; }
+    .avatars span:nth-child(3) { background: #073e74; }
+
+    .glass-left p {
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    .glass-right-top {
+      right: 2%;
+      bottom: 42%;
+      background: rgba(73, 51, 238, 0.9);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 14px;
+      padding: 11px 16px;
+    }
+
+    .glass-right-bottom {
+      right: 4%;
+      bottom: 22%;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 14px;
+      padding: 11px 16px;
+    }
+
+    /* MOBILE & TABLET RESPONSIVENESS */
+    @media (max-width: 900px) {
+      .nav-links {
+        display: none;
+      }
+
+      .glass-left {
+        left: 0;
+        bottom: 18%;
+        padding: 10px 12px;
+        width: 145px;
+      }
+
+      .glass-right-top {
+        right: 0;
+        bottom: 36%;
+        font-size: 11px;
+        padding: 9px 12px;
+      }
+
+      .glass-right-bottom {
+        right: 0;
+        bottom: 16%;
+        font-size: 11px;
+        padding: 9px 12px;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .hero-wrapper {
+        padding: 18px 18px 0 18px;
+      }
+
+      .hero-content {
+        margin: 24px auto 20px auto;
+      }
+
+      .btn-wave-apk {
+        width: 100%;
+        max-width: 280px;
+        padding: 14px 24px;
+      }
+
+      /* Scale down floating badges cleanly on small phones */
+      .glass-card {
+        transform: scale(0.86);
+      }
+
+      .glass-left {
+        left: -8px;
+        bottom: 12%;
+      }
+
+      .glass-right-top {
+        right: -8px;
+        bottom: 34%;
+      }
+
+      .glass-right-bottom {
+        right: -8px;
+        bottom: 14%;
+      }
+
+      .mockup-placeholder {
+        height: 230px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <section class="hero-wrapper">
+    <!-- Main Hero Content -->
+    <div class="hero-content">
+      <div class="pill-badge">Yatra – Smart Public Transportation</div>
+      <h1 style="font-size: 70px;">Your Journey, Smarter and Easier.</h1>
+      <br
+      <p class="subtitle" style="font-size: 20px;">
+        Discover smarter ways to travel with real-time bus tracking, nearby bus stops, route guidance, and live journey updates — all in one simple mobile app.</p>
+<br><br><br>
+      <!-- Single Animated Wave Download APK Button -->
+      <a href="your-app.apk" download class="btn-wave-apk">
+        <span class="wave"></span>
+        <span class="wave wave-2"></span>
+        <!-- Small Android / APK Icon -->
+        <svg
+  class="apk-icon"
+  viewBox="0 0 24 24"
+  aria-hidden="true"
+  style="width: 43px; height: 43px; flex-shrink: 0; fill: currentColor; display: inline-block;"
+>
+  <path d="M17.523 15.3414C16.968 15.3414 16.517 14.8904 16.517 14.3354C16.517 13.7804 16.968 13.3294 17.523 13.3294C18.078 13.3294 18.529 13.7804 18.529 14.3354C18.529 14.8904 18.078 15.3414 17.523 15.3414ZM6.477 15.3414C5.922 15.3414 5.471 14.8904 5.471 14.3354C5.471 13.7804 5.922 13.3294 6.477 13.3294C7.032 13.3294 7.483 13.7804 7.483 14.3354C7.483 14.8904 7.032 15.3414 6.477 15.3414ZM17.882 9.2894L19.895 5.8024C20.008 5.6064 19.941 5.3554 19.745 5.2424C19.549 5.1294 19.298 5.1964 19.185 5.3924L17.147 8.9224C15.619 8.2254 13.869 7.8344 12 7.8344C10.131 7.8344 8.381 8.2254 6.853 8.9224L4.815 5.3924C4.702 5.1964 4.451 5.1294 4.255 5.2424C4.059 5.3554 3.992 5.6064 4.105 5.8024L6.118 9.2894C2.662 11.1664 0.341 14.6934 0 18.8344H24C23.659 14.6934 21.338 11.1664 17.882 9.2894Z"/>
+</svg>
+        <span style="font-size: 30px;">Download APK</span>
+      </a>
+    </div>
+
+    <!-- Bottom Showcase Area (Mockup Image + Floating Glass Badges) -->
+    <div>
+      <div style="width: 96%; max-width: 980px; margin: 0 auto; display: flex; justify-content: center; align-items: flex-end;">
+  <img
+    src="mockup.png" style="width: 1700px;"
+  />
+</div>
+    </div>
+  </section>
+
+</body>
+</html>
