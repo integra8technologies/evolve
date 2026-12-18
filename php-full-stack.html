@@ -12,6 +12,102 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="site.css">
+    <style>
+        /* Responsive fixes without changing your site.css design */
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        @media (max-width: 1024px) {
+            .hub-week-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+            }
+
+            .hub-deliverables-layout {
+                grid-template-columns: 1fr !important;
+                gap: 2.5rem !important;
+            }
+        }
+
+        @media (max-width: 860px) {
+            .desktop-nav {
+                display: none !important;
+            }
+
+            .mobile-nav {
+                display: block !important;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .site-header {
+                padding-inline: 1rem !important;
+            }
+
+            .hero-content,
+            .section {
+                padding-inline: 1rem !important;
+            }
+
+            .hero-content h1 {
+                font-size: clamp(1.9rem, 7.5vw, 2.6rem) !important;
+                line-height: 1.15 !important;
+            }
+
+            .hub-hero-facts {
+                grid-template-columns: 1fr !important;
+                gap: 1rem !important;
+            }
+
+            .hub-hero-actions {
+                flex-direction: column !important;
+                align-items: stretch !important;
+                gap: 0.75rem !important;
+            }
+
+            .hub-hero-actions .button,
+            .hub-hero-actions .hub-outline-button {
+                width: 100% !important;
+                text-align: center !important;
+                justify-content: center !important;
+            }
+
+            .hub-week-grid {
+                grid-template-columns: 1fr !important;
+            }
+
+            .course-offer-card {
+                padding: 2rem 1.25rem !important;
+            }
+
+            .course-offer-prices {
+                flex-direction: column !important;
+                gap: 0.75rem !important;
+            }
+
+            .course-offer-arrow {
+                display: none !important;
+            }
+
+            .course-offer-cta {
+                width: 100% !important;
+                text-align: center !important;
+                justify-content: center !important;
+            }
+
+            .footer-inner {
+                flex-direction: column !important;
+                text-align: center !important;
+                gap: 0.75rem !important;
+            }
+        }
+    </style>
 </head>
 <body class="knowledge-hub-page">
     <main>
