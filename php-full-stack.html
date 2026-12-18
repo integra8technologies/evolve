@@ -95,6 +95,35 @@
                 display: none !important;
             }
 
+            /* Superscript discount badge next to LKR 25,000 on mobile */
+            .course-offer-current {
+                position: relative !important;
+                display: inline-block !important;
+                text-align: center !important;
+            }
+
+            .course-offer-current > span:first-child {
+                display: block !important;
+                margin-bottom: 0.2rem !important;
+            }
+
+            .course-offer-current strong {
+                display: inline-block !important;
+                vertical-align: baseline !important;
+            }
+
+            .course-offer-discount {
+                display: inline-block !important;
+                font-size: 0.65rem !important;
+                font-weight: 700 !important;
+                vertical-align: super !important;
+                margin-left: 0.25rem !important;
+                padding: 0.15rem 0.45rem !important;
+                transform: translateY(-0.6em) !important;
+                line-height: 1 !important;
+                white-space: nowrap !important;
+            }
+
             .course-offer-cta {
                 width: 100% !important;
                 text-align: center !important;
@@ -127,7 +156,7 @@
             <div class="hero-content">
                 <a class="hub-course-back" href="knowledge-hub.html">← All bootcamps</a>
                 <p class="eyebrow">Featured bootcamp / 8 weeks</p>
-                <h1 id="course-title">PHP <span>& Full-Stack Web Development</span></h1>
+                <h1 id="course-title">PHP <span>&amp; Full-Stack Web Development</span></h1>
                 <p class="hero-copy">Go from web development fundamentals to building, managing, and deploying dynamic web applications. Learn HTML, CSS, JavaScript, PHP, and MySQL, along with domain registration, web hosting, and live website deployment.</p>
                 <div class="hub-hero-facts" aria-label="Course highlights">
                     <p><strong>8 weeks</strong><span>guided learning</span></p>
