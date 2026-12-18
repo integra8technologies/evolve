@@ -1,0 +1,34 @@
+EVOLVE TECH LABS - AWS CLOUD & DEVOPS BOOTCAMP
+8-week syllabus preview
+
+Week 1: Cloud and AWS foundations
+- Cloud concepts, AWS navigation, regions, shared responsibility, learner environment
+
+Week 2: Identity and networking
+- IAM, least-privilege access, VPC concepts, subnets, security groups, network paths
+
+Week 3: Compute and storage
+- EC2, S3, managed services, application hosting, choosing cloud building blocks
+
+Week 4: Databases and application architecture
+- Data choices, resilient architecture, service connections, design trade-offs
+
+Week 5: Containers and deployment
+- Container fundamentals, packaging an application, deployment patterns, environments
+
+Week 6: Infrastructure as code and CI/CD
+- Repeatable infrastructure, build automation, continuous integration and deployment
+
+Week 7: Observability, reliability, and cost
+- Logs, metrics, alarms, backup planning, security checks, cost-aware operations
+
+Week 8: Capstone and showcase
+- Cloud deployment, architecture walkthrough, mentor feedback, project showcase
+
+FINAL DELIVERABLES
+- A deployed cloud capstone application
+- Infrastructure and delivery workflow documentation
+- Portfolio-ready project notes covering architecture and trade-offs
+- Mentor feedback and recommended next learning steps
+
+Dates, tuition, and final cohort details will be announced before enrollment opens.
