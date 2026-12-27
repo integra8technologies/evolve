@@ -338,6 +338,9 @@ h2 { max-width: 700px; margin-bottom: 16px; font-family: var(--display); font-si
 .process-card span { display: block; margin-bottom: 17px; color: var(--brand); font-size: 11px; font-weight: 700; }
 .process-card h3 { margin-bottom: 10px; font-family: var(--display); font-size: 18px; }
 .process-card p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.75; }
+.process-card p + p { margin-top: 10px; }
+.process-card .text-link, .product-card .text-link { color: var(--brand); }
+.process-card .text-link span, .product-card .text-link span { display: inline; margin: 0 0 0 7px; color: var(--brand); font-size: inherit; font-weight: inherit; }
 .value-band { padding: 36px 0; background: var(--brand); color: #fff; }
 .value-band p { max-width: 940px; margin: 0 auto; font-family: var(--display); font-size: clamp(21px, 3vw, 31px); line-height: 1.4; }
 .step-list { border-top: 1px solid var(--line); }
@@ -470,6 +473,7 @@ h2 { max-width: 700px; margin-bottom: 16px; font-family: var(--display); font-si
 .product-summary { max-width: 500px; margin-bottom: 15px; color: var(--muted); font-size: 12px; line-height: 1.75; }
 .product-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
 .product-tags span { padding: 5px 8px; border: 1px solid #e6dfe6; color: #625b64; font-size: 9px; }
+.product-card-links { display: grid; gap: 9px; }
 .product-documentation { border-top: 1px solid var(--line); }
 .product-documentation summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 15px 0 2px; color: var(--brand); cursor: pointer; font-size: 11px; font-weight: 700; list-style: none; }
 .product-documentation summary::-webkit-details-marker { display: none; }
