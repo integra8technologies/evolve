@@ -115,12 +115,17 @@
 
     document.body.append(banner, preferences);
 
-    const footerInner = document.querySelector("footer .footer-inner");
-    if (footerInner) {
-        const settingsButton = createElement("button", "cookie-settings-trigger", "Cookie settings");
-        settingsButton.type = "button";
-        settingsButton.addEventListener("click", openPreferences);
-        footerInner.append(settingsButton);
+    const footerSettingsButton = document.querySelector("footer .footer-cookie-settings");
+    if (footerSettingsButton) {
+        footerSettingsButton.addEventListener("click", openPreferences);
+    } else {
+        const footerInner = document.querySelector("footer .footer-bottom-inner");
+        if (footerInner) {
+            const settingsButton = createElement("button", "cookie-settings-trigger", "Cookie settings");
+            settingsButton.type = "button";
+            settingsButton.addEventListener("click", openPreferences);
+            footerInner.append(settingsButton);
+        }
     }
 
     function showError(container) {
